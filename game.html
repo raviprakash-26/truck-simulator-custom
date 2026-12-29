@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#131818">
+  <meta name="description" content="3D WebGL commercial semi-truck simulator">
+  <title>TRUCK SIMULATOR — HEAVY HAUL EDITION</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23101820%22%2F%3E%3Cpath%20fill%3D%22%23ffbf31%22%20d%3D%22M6%205H29L28%2011H20L17%2027H10L13%2011H5Z%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.7/draco_wasm_wrapper.js" as="fetch" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.7/draco_decoder.wasm" as="fetch" crossorigin>
+  <link rel="preload" href="./Truck.glb" as="fetch" crossorigin>
+  <link rel="stylesheet" crossorigin href="./assets/game-DIxuBxsa.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Truck Simulator driving game"></canvas>
+  <main id="hud" aria-label="Truck Simulator — Heavy Haul Edition" hidden></main>
+  <div id="overlay" hidden></div>
+  <div id="load">
+    <div id="plates" aria-hidden="true">
+      <svg class="loadFallback" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" fill="#111e28">
+        <circle cx="755" cy="297" r="100" fill="#ffbf65"/>
+        <path fill="#415160" d="M0 408 290 235 394 317 554 206 813 379 1010 275 1200 410V675H0Z"/>
+        <path d="M0 465 310 327 485 409 630 374 780 437 1200 286V675H0Z"/>
+        <path fill="#08111b" d="M0 464H1200V675H0ZM378 440V327H693V440H760V358H809L849 403V455H414V440Z"/>
+        <path fill="#efa95c" d="M378 326H693V329H378ZM766 363H805L831 397H766ZM833 421H849V427H833Z"/>
+        <g stroke="#08111b" stroke-width="12"><circle cx="424" cy="450" r="16"/><circle cx="472" cy="450" r="16"/><circle cx="680" cy="450" r="16"/><circle cx="801" cy="450" r="16"/></g>
+      </svg>
+      <img class="plate visible" alt="" fetchpriority="high" src="./loading/truck-1.png">
+      <img class="plate" alt="">
+    </div>
+    <div class="bootBlock">
+      <h1 class="brand">TRUCK <span>SIMULATOR</span></h1>
+      <p class="routeName">HEAVY HAUL EDITION &nbsp; / &nbsp; v0.3.1</p>
+    </div>
+    <div class="photoNote">
+      <span id="plateName">30-tonne articulated haul</span>
+      <span id="platePlace">Alpine Pass &rarr; Porto Stella</span>
+    </div>
+    <div class="loadFooter">
+      <aside class="boarding" aria-label="Driving controls">
+        <span><kbd>W</kbd> Drive</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Air Brake</span><span><kbd>Z</kbd><kbd>X</kbd>/<kbd>U</kbd> 12-spd</span><span><kbd>J</kbd> Jake</span><span><kbd>C</kbd> Camera</span><span><kbd>Esc</kbd> Menu</span>
+      </aside>
+      <div class="loadMeter">
+        <p id="loadMessage" role="status">Opening the route</p>
+        <span class="loadNumber" aria-hidden="true"></span>
+        <div id="bar"></div>
+      </div>
+    </div>
+  </div>
+  <script>globalThis.__stradaFiles = true;</script>
+  <script type="module">
+    const response = await fetch("./assets/game-dJGLIC6m.js");
+    if (!response.ok) throw new Error("Unable to load simulator bundle: " + response.status);
+    let source = await response.text();
+    source = source.replace("Change car", "Change Truck");
+    const moduleUrl = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+    try {
+      await import(moduleUrl);
+    } catch (error) {
+      console.error("Truck Simulator failed to start:", error);
+      throw error;
+    }
+  </script>
+</body>
+</html>
