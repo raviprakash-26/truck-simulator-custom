@@ -5,7 +5,8 @@
     <application
         android:allowBackup="false"
         android:hardwareAccelerated="true"
-        android:icon="@drawable/ic_truck"
+        android:icon="@drawable/ic_launcher_custom"
+        android:roundIcon="@drawable/ic_launcher_custom"
         android:label="Truck Simulator"
         android:largeHeap="true"
         android:supportsRtl="true"
