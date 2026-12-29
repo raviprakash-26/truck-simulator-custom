@@ -1,0 +1,32 @@
+{
+  "rewrites": [
+    {
+      "source": "/assets/:path*",
+      "destination": "https://truck-simulator-nine.vercel.app/assets/:path*"
+    },
+    {
+      "source": "/loading/:path*",
+      "destination": "https://truck-simulator-nine.vercel.app/loading/:path*"
+    },
+    {
+      "source": "/models/:path*",
+      "destination": "https://truck-simulator-nine.vercel.app/models/:path*"
+    },
+    {
+      "source": "/surface/:path*",
+      "destination": "https://truck-simulator-nine.vercel.app/surface/:path*"
+    },
+    {
+      "source": "/sound/:path*",
+      "destination": "https://truck-simulator-nine.vercel.app/sound/:path*"
+    },
+    {
+      "source": "/draco/:path*",
+      "destination": "https://www.gstatic.com/draco/versioned/decoders/1.5.7/:path*"
+    },
+    {
+      "source": "/Truck.glb",
+      "destination": "https://truck-simulator-nine.vercel.app/Truck.glb"
+    }
+  ]
+}
